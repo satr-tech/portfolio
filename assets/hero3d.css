@@ -1,0 +1,36 @@
+/* The hero object: a canvas that sits behind the hero copy.
+   Placement only — the drawing itself is in hero3d.js. */
+
+.hero > canvas.hero3d {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+  top: 2vh;
+  right: 3vw;
+  width: min(31vw, 410px);
+  height: min(31vw, 410px);
+  opacity: 0.96;
+}
+
+/* the Arabic page puts its copy on the right, so the object moves to the left */
+[dir="rtl"] .hero > canvas.hero3d {
+  right: auto;
+  left: 4vw;
+}
+
+/* narrow screens: the copy fills the hero, so the object becomes a quiet layer
+   behind it, off the right edge */
+@media (max-width: 900px) {
+  .hero > canvas.hero3d {
+    top: -3vh;
+    right: -22vw;
+    width: 72vw;
+    height: 72vw;
+    opacity: 0.42;
+  }
+  [dir="rtl"] .hero > canvas.hero3d {
+    left: -20vw;
+    right: auto;
+  }
+}
