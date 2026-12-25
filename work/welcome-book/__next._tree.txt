@@ -1,0 +1,9 @@
+:HL["/portfolio/_next/static/chunks/2o3isrpshapc9.css","style"]
+:HL["/portfolio/_next/static/media/inter-s.p.34fk6-9m1aguk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/portfolio/_next/static/media/plex_ar_400-s.p.0a8jtlzovcn2x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/portfolio/_next/static/media/plex_ar_600-s.p.2jzf714wbn4iw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/portfolio/_next/static/media/space_grotesk-s.p.092gko6h6levo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"welcome-book","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"work","h":96,"c":"$Q2"}]]
+0:{"b":"X84YabUvrvBV4783wIAoM","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
