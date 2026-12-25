@@ -8,6 +8,7 @@
  * reduced motion.
  */
 (function () {
+  window.__satrHero3d = (window.__satrHero3d || 0) + 1;
   var hero = document.querySelector('.hero');
   if (!hero) return;
 
@@ -246,6 +247,11 @@
     canvas.setAttribute('aria-hidden', 'true');
     hero.insertBefore(canvas, hero.firstChild);
 
+    var keep = function () {
+      if (canvas && !canvas.isConnected) hero.insertBefore(canvas, hero.firstChild);
+    };
+    if ('MutationObserver' in window) new MutationObserver(keep).observe(hero, { childList: true });
+
     gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: false, powerPreference: 'high-performance' });
     if (!gl) { canvas.style.display = 'none'; return false; }
 
@@ -367,6 +373,7 @@
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
+    if (canvas && !canvas.isConnected) hero.insertBefore(canvas, hero.firstChild);
     var dt = Math.min(now - last || 16, 48);
     last = now;
     spin += dt * 0.00013;
@@ -430,6 +437,9 @@
     start();
   }
 
-  if (document.readyState === 'complete') requestAnimationFrame(boot);
-  else window.addEventListener('load', function () { requestAnimationFrame(boot); });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
 })();
